@@ -1,0 +1,13 @@
+apiVersion: vmoperator.vmware.com/v1alpha1
+kind: VirtualMachine
+metadata:
+  name: ubuntu-vm
+  namespace: wld-vsphere-ns
+spec:
+  imageName: "vmi-feca9a00125df3f1c"
+  className: "best-effort-small"
+  powerState: "poweredOn"
+  storageClass: "wld-storage-policy"
+  vmMetadata:
+    configMapName: ubuntu-config
+    transport: "CloudInit"

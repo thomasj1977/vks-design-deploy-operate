@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ubuntu-config
+  namespace: wld-vsphere-ns
+data:
+  user-data: |
+    #cloud-config
+    hostname: ubuntu-vm
+    users:
+      - name: vmware
+        groups: sudo
+        shell: /bin/bash
+        sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+        plain_text_passwd: "VMware1!"
+        lock_passwd: false
+    disable_root: true
+    ssh_pwauth: true

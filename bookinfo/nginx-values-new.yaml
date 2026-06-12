@@ -1,0 +1,10 @@
+image:
+  registry: sa-wld01-harbor01.vcf.sddc.local
+  repository: nginx/nginx
+  tag: "latest"
+  pullPolicy: IfNotPresent
+replicaCount: 2
+service:
+  type: LoadBalancer
+  port: 80
+

@@ -1,0 +1,13 @@
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshotContent
+metadata:
+  name: static-block-snapshotcontent
+spec:
+  deletionPolicy: Delete
+  driver: csi.vsphere.vmware.com
+  source:
+    snapshotHandle: "92bfee8e-ea00-40e2-a3ec-cb9812110dfe-35b96dcc-c755-4c44-afda-0aeec734786a" # Enter the VolumeSnapshot name from the Supervisor.
+  volumeSnapshotRef:
+    name: static-block-snapshot
+    namespace: "wld-ns-qk7xh" # Enter the namespace of VKS Cluster.
+

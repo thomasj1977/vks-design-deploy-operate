@@ -1,0 +1,53 @@
+apiVersion: cni.tanzu.vmware.com/v1alpha1
+kind: CalicoConfig
+metadata:
+  name: vks-cluster-02
+  namespace: wld-ns-gckbx
+spec:
+  calico:
+    config:
+      vethMTU: 0
+---
+apiVersion: run.tanzu.vmware.com/v1alpha3
+kind: ClusterBootstrap
+metadata:
+  name: vks-cluster-02
+  namespace: wld-ns-gckbx
+  annotations:
+    tkg.tanzu.vmware.com/add-missing-fields-from-tkr: v1.33.3---vmware.1-fips-vkr.1
+spec:
+  cni:
+    refName: calico.tanzu.vmware.com.3.30.0+vmware.2-fips-tkg.1
+    valuesFrom:
+      providerRef:
+        apiGroup: cni.tanzu.vmware.com
+        kind: CalicoConfig
+        name: vks-cluster-02
+---
+apiVersion: cluster.x-k8s.io/v1beta1
+kind: Cluster
+metadata:
+  name: vks-cluster-02
+  namespace: wld-ns-gckbx
+spec:
+  clusterNetwork:
+    services:
+      cidrBlocks: ["10.96.0.0/12"]
+    pods:
+      cidrBlocks: ["192.168.0.0/16"]
+    serviceDomain: cluster.local
+  topology:
+    class: builtin-generic-v3.4.0
+    version: v1.33.3---vmware.1-fips-vkr.1
+    controlPlane:
+        replicas: 1
+    workers:
+      machineDeployments:
+        - class: node-pool
+          name: node-pool-1
+          replicas: 3
+    variables:
+      - name: vmClass
+        value: best-effort-small
+      - name: storageClass
+        value: wld-storage-policy
